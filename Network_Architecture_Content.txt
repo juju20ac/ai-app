@@ -1,0 +1,51 @@
+SALESFORCE - FABRIC - RULEBRICKS NETWORK ARCHITECTURE
+
+1. Salesforce (SaaS): Event Publisher / Platform Events / Change Data Capture.
+2. Fabric Eventstream: Custom Source Endpoint; SAS authentication; TLS; public endpoint assumed. Publisher protocol must match the supported endpoint.
+3. Fabric processing and integration: supported workload invokes Rulebricks REST API.
+4. Workspace settings: network security; outbound private connectivity. Inbound settings govern traffic into Fabric, not Fabric-to-AKS calls.
+5. Proposed private path: managed private endpoint -> Azure Private Link Service (if supported) -> internal load balancer -> private AKS ingress -> Rulebricks application / REST API. HTTPS 443 assumed.
+6. Azure VNet (example 10.0.0.0/16), private subnet (example 10.0.1.0/24), internal load balancer (example 10.0.1.10), NSG controlled inbound/outbound.
+7. Supporting services (proposed): Key Vault (secrets), Entra ID (identity), Azure Monitor (metrics), Log Analytics (logs).
+
+COLORS (fill / border)
+Azure tenant: #EFF6FF / #2563EB
+Fabric SaaS: #E0F2FE / #38BDF8
+Fabric workspace: #ECFDF5 / #16A34A
+VNet: #E0F2FE / #0284C7
+Private subnet: #F0F9FF / #0369A1
+AKS: #F3E8FF / #7C3AED
+Workspace settings: #F5F3FF / #8B5CF6
+Traffic arrows: #16835E
+
+VALIDATION: Exact Fabric workload, endpoint protocol, private link support, API authentication, DNS and routing require confirmation. IPs illustrative. Private AKS control plane alone does not guarantee private application ingress.
+
+ICONS: Recreated illustrative SVGs, not official vendor assets. Private Link Service added as an optional design component. Official resources:
+https://learn.microsoft.com/en-us/azure/architecture/icons/
+https://learn.microsoft.com/en-us/fabric/fundamentals/icons
+Import SVG files into Lucidchart using custom shapes or image import.
+
+ICON INVENTORY
+01-Platforms/AKS
+01-Platforms/Azure
+01-Platforms/Eventstream
+01-Platforms/Fabric
+01-Platforms/Rulebricks-container
+01-Platforms/Salesforce
+02-Network/Internal-load-balancer
+02-Network/NSG
+02-Network/Private-endpoint
+02-Network/Private-link
+02-Network/Private-link-service
+02-Network/Private-subnet
+02-Network/Virtual-network
+03-Security/Entra-ID
+03-Security/Key-vault
+03-Security/Padlock
+04-Monitoring/Azure-monitor
+04-Monitoring/Log-analytics
+05-Generic/Arrow
+05-Generic/Check
+05-Generic/Event-publisher
+05-Generic/Processing-integration
+05-Generic/Workspace-settings
